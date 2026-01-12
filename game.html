@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>game</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://use.typekit.net/fku1bfi.css" />
+    <link rel="stylesheet" href="https://use.typekit.net/fku1bfi.css" />
+
+    <script src="js/data.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/game.js" defer></script>
+    <script src="js/sound.js" defer></script>
+  </head>
+
+  <body class="homegam">
+    <main class="container">
+      <div class="game-top">
+        <div class="card">
+          <div class="actions">
+            <a class="btn small" href="index.html">← Accueil</a>
+            <a class="btn small" href="setup.html">Relancer</a>
+          </div>
+        </div>
+
+        <div class="card" id="stateView">
+          <p id="stateNoSave" class="muted" hidden>
+            Aucune partie sauvegardée. Va dans “Lancer une partie”.
+          </p>
+
+          <div id="statePanel" hidden>
+            <h3 class="h3-tight mb10">Joueurs</h3>
+            <div id="playersList"></div>
+          </div>
+
+          <template id="tpl-player-state">
+            <div class="card player-state mb10">
+              <div>
+                <strong class="p-name"></strong>
+                <span class="muted p-index"></span>
+              </div>
+              <div class="muted p-char"></div>
+            </div>
+          </template>
+        </div>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="card" id="turnView">
+        <div id="noSave" class="muted" hidden>Aucune partie sauvegardée.</div>
+
+        <div id="turnPanel" hidden>
+          <h2 class="h2-tight">Tour en cours</h2>
+
+          <div class="pill-row">
+            <div class="pill">Round <strong id="roundValue">1</strong></div>
+            <div class="pill"><strong id="actorLabel"></strong></div>
+          </div>
+
+          <div id="eventCard" class="card card-inner mt10" hidden>
+            <div class="muted">Événement</div>
+            <div><strong id="eventTitle"></strong></div>
+            <div class="muted" id="eventDesc"></div>
+          </div>
+
+          <div id="playerActionsCard" class="card card-inner mt10" hidden>
+            <div class="muted">Actions du joueur</div>
+
+            <div class="pill-row">
+              <div class="pill">Force: <strong id="statForce">0</strong></div>
+              <div class="pill">Magic: <strong id="statMagic">0</strong></div>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-block">
+                <div class="stat-inline">
+                  <label>Modifier une stat</label>
+
+                  <select id="statKey">
+                    <option value="force">Force</option>
+                    <option value="magic">Magic</option>
+                  </select>
+
+                  <div class="actions stat-inline__btns">
+                    <button class="btn" id="statMinus" type="button">-</button>
+                    <button class="btn" id="statPlus" type="button">+</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-block">
+                <div class="attack-inline">
+                  <div class="attack-inline__left">
+                    <label>Attaquer un monstre</label>
+                    <select id="monsterSelect"></select>
+                  </div>
+
+                  <div class="attack-inline__right">
+                    <label>Score du dé</label>
+                    <input
+                      id="attackScore"
+                      type="number"
+                      min="0"
+                      placeholder="Ex: 5"
+                    />
+                  </div>
+                </div>
+
+                <div class="actions mt8">
+                  <button class="btn" id="attackBtn" type="button">Attaquer</button>
+                  <button class="btn" id="deadBtn" type="button">Je suis mort</button>
+                  <button class="btn" id="reviveBtn" type="button">Réanimer</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button class="btn primary" id="endTurnBtn" type="button"></button>
+            <button class="btn" id="worldBtn" type="button" hidden></button>
+          </div>
+        </div>
+      </div>
+
+      <template id="tpl-monster-option">
+        <option></option>
+      </template>
+
+      <!-- Event Modal -->
+      <div id="eventModal" class="modal" hidden>
+        <div
+          class="modal__card card"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="eventModalTitle"
+        >
+          <div class="muted">Événement tiré</div>
+          <h3 class="h3-tight mt8" id="eventModalTitle"></h3>
+          <div class="muted mt8" id="eventModalDesc"></div>
+
+          <div class="actions mt10">
+            <button class="btn primary" id="eventModalClose" type="button">OK</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Turn Modal -->
+      <div id="turnModal" class="modal" hidden>
+        <div
+          class="modal__card card"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="turnModalTitle"
+        >
+          <div class="muted">Changement de tour</div>
+          <h3 class="h3-tight mt8" id="turnModalTitle"></h3>
+
+          <div class="actions mt10">
+            <button class="btn primary" id="turnModalClose" type="button">OK</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- World Modal -->
+      <div id="worldModal" class="modal" hidden>
+        <div
+          class="modal__card card"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="worldModalTitle"
+        >
+          <h3 class="h3-tight mt8" id="worldModalTitle"></h3>
+          <div class="muted mt8" id="worldModalDesc"></div>
+
+          <div class="actions mt10">
+            <button class="btn primary" id="worldModalClose" type="button">OK</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Boss Modal -->
+      <div id="bossModal" class="modal" hidden>
+        <div
+          class="modal__card card"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="bossModalTitle"
+        >
+          <div class="muted">Combat final</div>
+          <h3 class="h3-tight mt8" id="bossModalTitle">Boss final</h3>
+
+          <div class="pill-row mt10">
+            <div class="pill">PV: <strong id="bossHp">3/3</strong></div>
+            <div class="pill">Seuil: <strong id="bossThreshold">12</strong></div>
+          </div>
+
+          <div class="muted mt8" id="bossModalDesc">
+            Lance ton dé, ajoute ta Force, et tente de lui enlever 1 PV.
+          </div>
+
+          <div class="attack-inline mt10">
+            <div class="attack-inline__right" style="width: 100%">
+              <label>Score du dé</label>
+              <input
+                id="bossAttackScore"
+                type="number"
+                min="0"
+                placeholder="Ex: 7"
+              />
+            </div>
+          </div>
+
+          <div class="actions mt10">
+            <button class="btn primary" id="bossAttackBtn" type="button">
+              Attaquer le boss
+            </button>
+            <button class="btn" id="bossModalClose" type="button">Fermer</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Victory Modal -->
+      <div id="victoryModal" class="modal" hidden>
+        <div
+          class="modal__card card"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="victoryTitle"
+        >
+          <div class="muted">Victoire</div>
+          <h3 class="h3-tight mt8" id="victoryTitle">Portail reconstitué !</h3>
+
+          <div class="muted mt8" id="victoryDesc">
+            Bravo, vous avez vaincu le boss final et récupéré le dernier morceau de portail.
+          </div>
+
+          <div class="actions mt10">
+            <button class="btn primary" id="victoryRestart" type="button">
+              Recommencer
+            </button>
+            <button class="btn" id="victoryHome" type="button">Accueil</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Revive Modal -->
+      <div id="reviveModal" class="modal" hidden>
+        <div
+          class="modal__card card"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="reviveModalTitle"
+        >
+          <div class="muted">Réanimer</div>
+          <h3 class="h3-tight mt8" id="reviveModalTitle">
+            Choisis un joueur à réanimer
+          </h3>
+
+          <div class="actions mt10" id="reviveChoices"></div>
+
+          <div class="actions mt10">
+            <button class="btn" id="reviveModalClose" type="button">Annuler</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

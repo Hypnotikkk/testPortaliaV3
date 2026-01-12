@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>setup</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://use.typekit.net/fku1bfi.css" />
+    <link rel="stylesheet" href="https://use.typekit.net/fku1bfi.css" />
+
+    <script src="js/data.js" defer></script>
+    <script src="js/storage.js" defer></script>
+    <script src="js/setup.js" defer></script>
+    <script src="js/sound.js" defer></script>
+  </head>
+
+  <body class="homeset">
+    <main class="container">
+      <div class="card">
+        <h2>Lancer une partie</h2>
+        <p class="muted m0">2 à 4 joueurs / Choix du nom + personnage</p>
+
+        <div class="row mt10">
+          <div>
+            <label>Nombre de joueurs</label>
+            <select id="playerCount">
+              <option value="2">2 joueurs</option>
+              <option value="3">3 joueurs</option>
+              <option value="4">4 joueurs</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="hr"></div>
+
+        <section id="playersForm"></section>
+
+        <div class="actions">
+          <a class="btn small" href="index.html">← Accueil</a>
+          <button class="btn small" id="resetBtn" type="button">Reset</button>
+          <button class="btn primary" id="startBtn" type="button">Démarrer</button>
+        </div>
+
+        <p class="muted mt10 m0" id="error"></p>
+      </div>
+      
+      <template id="tpl-player-block">
+        <div class="card player-block mb10">
+          <h3 class="h3-tight">Joueur</h3>
+
+          <label>Nom</label>
+          <input
+            type="text"
+            class="player-name"
+            placeholder="Ex: Jean"
+            maxlength="16"
+          />
+
+          <label>Personnage</label>
+          <select class="player-char"></select>
+        </div>
+      </template>
+    </main>
+  </body>
+</html>

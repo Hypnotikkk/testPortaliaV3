@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>perso</title>
+
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="https://use.typekit.net/fku1bfi.css" />
+
+    <script src="js/data.js" defer></script>
+    <script src="js/characters.js" defer></script>
+    <script src="js/sound.js" defer></script>
+  </head>
+
+  <body class="homechara">
+    <main class="container characters-ui">
+      <div class="char-topbar">
+        <a class="char-back" href="index.html" aria-label="Retour à l'accueil">←</a>
+
+        <div id="charNameBar" class="char-namebar">
+          Sélectionne un personnage…
+        </div>
+      </div>
+
+      <section class="char-panel" aria-live="polite">
+        <div class="card char-details-card" id="details">
+          <div class="muted">Sélectionne un personnage…</div>
+        </div>
+      </section>
+
+      <section class="char-dock" id="gallery" aria-label="Liste des personnages"></section>
+
+      <template id="tpl-char-card">
+        <button type="button" class="char-icon" aria-label="">
+          <img class="char-icon__img" alt="" />
+        </button>
+      </template>
+
+      <template id="tpl-char-details">
+        <div class="char-details">
+          <div class="char-portrait">
+            <img class="char-portrait__img" alt="" />
+          </div>
+
+          <div class="char-details__bottom">
+            <div class="char-details__pills">
+              <div class="pill char-role"></div>
+            </div>
+
+            <div class="hr"></div>
+
+            <p class="char-details__power">
+              <strong>Pouvoir :</strong>
+              <span class="char-power"></span>
+            </p>
+
+            <p class="muted char-bio"></p>
+
+            <div class="card card-inner">
+              <div><strong>Stats</strong></div>
+              <div class="muted char-stats"></div>
+            </div>
+          </div>
+        </div>
+      </template>
+    </main>
+  </body>
+</html>
